@@ -1,0 +1,114 @@
+:root {
+  /* African Heritage Color Palette */
+  --color-earth-dark: #2c1e16;
+  --color-earth-light: #fdfaf6;
+  --color-terracotta: #cb593c;
+  --color-ochre: #d99131;
+  --color-sahara: #e8b159;
+  --color-blue-chef: #235789;
+  --color-green-sahel: #556b2f;
+  
+  --color-bg-primary: var(--color-earth-light);
+  --color-bg-secondary: #f4ebe1;
+  --color-text-primary: var(--color-earth-dark);
+  --color-text-secondary: #5e4b3c;
+  
+  --color-accent: var(--color-terracotta);
+  --color-accent-hover: #b44227;
+  
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+  --border-radius-full: 9999px;
+  
+  --shadow-sm: 0 2px 8px rgba(44, 30, 22, 0.05);
+  --shadow-md: 0 4px 16px rgba(44, 30, 22, 0.08);
+  --shadow-lg: 0 8px 32px rgba(44, 30, 22, 0.12);
+
+  --font-family-primary: 'Outfit', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-primary: var(--color-earth-dark);
+    --color-bg-secondary: #3b2c21;
+    --color-text-primary: #fdfaf6;
+    --color-text-secondary: #d4c4b7;
+    --color-accent: var(--color-ochre);
+    --color-accent-hover: #e8b159;
+    
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-primary);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+input, button, textarea, select {
+  font-family: inherit;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: var(--border-radius-full);
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.container {
+  width: 100%;
+  max-width: 600px; /* Mobile-first approach for social feed */
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+}
+
+.pattern-bg {
+  background-image: url('data:image/svg+xml;utf8,<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 0l20 20-20 20L0 20z" fill="rgba(203, 89, 60, 0.03)" fill-rule="evenodd"/></svg>');
+}

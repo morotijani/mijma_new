@@ -1,0 +1,118 @@
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  padding: 40px 24px;
+  background-color: var(--color-bg-primary);
+  background-image: radial-gradient(circle at top right, rgba(203, 89, 60, 0.05), transparent 50%),
+                    radial-gradient(circle at bottom left, rgba(217, 145, 49, 0.05), transparent 50%);
+}
+
+.welcome-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.logo-area {
+  margin-bottom: 60px;
+}
+
+.logo-placeholder {
+  width: 80px;
+  height: 80px;
+  background-color: var(--color-accent);
+  color: white;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0 auto 20px auto;
+  box-shadow: 0 10px 25px rgba(203, 89, 60, 0.3);
+  transform: rotate(-10deg);
+}
+
+.brand-name {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+}
+
+.brand-tagline {
+  color: var(--color-text-secondary);
+  font-size: 1.1rem;
+}
+
+.greeting-area {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dynamic-greeting {
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: 8px;
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.greeting-lang {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-out {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.action-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.full-width {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.1rem;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-primary);
+  font-weight: 600;
+  padding: 16px;
+  border-radius: var(--border-radius-full);
+  transition: all 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+}

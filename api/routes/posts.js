@@ -15,7 +15,7 @@ const requireAuth = (req, res, next) => {
 // @desc    Create a new post
 router.post('/', requireAuth, async (req, res) => {
   try {
-    const { type, content, mediaUrl, isMarketplace, price } = req.body;
+    const { type, content, mediaUrl, isMarketplace, price, privacy, isSacred } = req.body;
 
     const profile = await Profile.findOne({ where: { userId: req.userId }});
     if (!profile) return res.status(400).json({ error: 'Profile setup required to post' });
@@ -29,7 +29,9 @@ router.post('/', requireAuth, async (req, res) => {
       mediaUrl,
       isMarketplace: isMarketplace || false,
       price,
-      originalLanguage: user.primaryLanguage || 'English'
+      originalLanguage: user.primaryLanguage || 'English',
+      privacy: privacy || 'village',
+      isSacred: isSacred || false
     });
 
     res.status(201).json(newPost);
@@ -54,7 +56,13 @@ router.get('/village-feed', requireAuth, async (req, res) => {
       include: [{
         model: Profile,
         as: 'author',
-        include: [HeritageTag]
+        include: [
+          HeritageTag,
+          {
+            model: User,
+            attributes: ['id', 'phone'] // Need id for Payments, phone for WhatsApp
+          }
+        ]
       }],
       order: [['createdAt', 'DESC']],
       limit: 50 // MVP limit
@@ -92,10 +100,38 @@ router.get('/village-feed', requireAuth, async (req, res) => {
       });
     }
 
-    res.json(posts);
+    res.json({ posts });
   } catch (error) {
     console.error('Feed Error:', error);
     res.status(500).json({ error: 'Failed to fetch village feed' });
+  }
+});
+
+// @route   GET /api/posts/hustle
+// @desc    Get the marketplace feed
+router.get('/hustle', requireAuth, async (req, res) => {
+  try {
+    const posts = await Post.findAll({
+      where: { isMarketplace: true },
+      include: [{
+        model: Profile,
+        as: 'author',
+        include: [
+          HeritageTag,
+          {
+            model: User,
+            attributes: ['id', 'phone']
+          }
+        ]
+      }],
+      order: [['createdAt', 'DESC']],
+      limit: 50
+    });
+
+    res.json({ posts });
+  } catch (error) {
+    console.error('Hustle Feed Error:', error);
+    res.status(500).json({ error: 'Failed to fetch hustle feed' });
   }
 });
 

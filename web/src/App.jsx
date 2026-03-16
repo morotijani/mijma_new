@@ -6,9 +6,18 @@ import AvatarSetupScreen from './components/AvatarSetupScreen'
 import VillageSquare from './components/VillageSquare'
 import ComposerScreen from './components/ComposerScreen'
 import SettingsScreen from './components/SettingsScreen'
+import FireplaceScreen from './components/FireplaceScreen'
+import BaobabTreeScreen from './components/BaobabTreeScreen'
 
 function App() {
-  const [currentView, setCurrentView] = useState('welcome');
+  const [currentView, setCurrentView] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('payment') === 'success') return 'feed';
+    
+    // Auto-login persistence for MVP
+    const userId = localStorage.getItem('mijma_userId');
+    return userId ? 'feed' : 'welcome';
+  });
 
   const handleNavigate = (view) => {
     setCurrentView(view);
@@ -22,6 +31,8 @@ function App() {
       {currentView === 'cultural_setup' && <IdentitySetupScreen onContinue={handleNavigate} />}
       {currentView === 'avatar_setup' && <AvatarSetupScreen onContinue={handleNavigate} />}
       {currentView === 'feed' && <VillageSquare onNavigate={handleNavigate} />}
+      {currentView === 'fireplace' && <FireplaceScreen onNavigate={handleNavigate} />}
+      {currentView === 'baobab' && <BaobabTreeScreen onNavigate={handleNavigate} />}
       {currentView === 'composer' && <ComposerScreen onNavigate={handleNavigate} />}
       {currentView === 'settings' && <SettingsScreen onNavigate={handleNavigate} />}
     </div>

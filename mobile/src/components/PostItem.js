@@ -1,9 +1,27 @@
 import React from 'react';
-import { StyleSheet, View, Text, TouchableOpacity, Image, Platform } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity, Image, Platform, Linking } from 'react-native';
 import { COLORS, TYPOGRAPHY } from '../theme';
 
 export default function PostItem({ post, onLike, onRepost, onShare }) {
   const { author, content, type, timeAgo, isMarketplace, price, likesCount, commentsCount } = post;
+  
+  // Safe extraction for both API structure and Mock structure
+  const authorName = author?.displayName || author?.User?.displayName || author?.Profile?.displayName || 'Villager';
+  const authorHandle = author?.handle || author?.Profile?.handle || '-';
+  const authorFrame = author?.frameId || author?.Profile?.frameId || 'none';
+  const phoneNumber = author?.User?.phone || '';
+  
+  const handleWhatsAppChat = () => {
+    if (!phoneNumber) {
+      alert('Phone number not available for this seller yet.');
+      return;
+    }
+    const msg = `Hi, I'm interested in your item (${price}) on Mijma:`;
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`;
+    Linking.openURL(url).catch(() => {
+       alert('Make sure WhatsApp is installed on your device');
+    });
+  };
 
   return (
     <View style={styles.container}>
@@ -12,21 +30,21 @@ export default function PostItem({ post, onLike, onRepost, onShare }) {
         <View style={styles.authorArea}>
            <View style={[
               styles.avatarContainer, 
-              author.frameId !== 'none' && styles.avatarHasFrame,
-              author.frameId === 'sahel' && { borderColor: COLORS.sahara },
-              author.frameId === 'ndebele' && { borderColor: COLORS.blueChef },
-              author.frameId === 'kente' && { borderColor: COLORS.accent },
+              authorFrame !== 'none' && styles.avatarHasFrame,
+              authorFrame === 'sahel' && { borderColor: COLORS.sahara },
+              authorFrame === 'ndebele' && { borderColor: COLORS.blueChef },
+              authorFrame === 'kente' && { borderColor: COLORS.accent },
            ]}>
               <View style={styles.avatarPlaceholder}>
-                 <Text style={styles.avatarIcon}>👤</Text>
+                 <Text style={styles.avatarIcon}>{authorName.charAt(0)}</Text>
               </View>
            </View>
            <View style={styles.authorInfo}>
               <View style={styles.nameRow}>
-                 <Text style={styles.displayName}>{author.displayName}</Text>
-                 {author.isElder && <Text style={styles.verifiedBadge}>✓</Text>}
+                 <Text style={styles.displayName}>{authorName}</Text>
+                 {author?.isElder && <Text style={styles.verifiedBadge}>✓</Text>}
               </View>
-              <Text style={styles.handle}>@{author.handle}</Text>
+              <Text style={styles.handle}>@{authorHandle}</Text>
            </View>
         </View>
         <Text style={styles.timeAgo}>{timeAgo}</Text>
@@ -74,7 +92,7 @@ export default function PostItem({ post, onLike, onRepost, onShare }) {
                <Text style={styles.hustleLabel}>HUSTLE / ITEM</Text>
                <Text style={styles.hustlePrice}>{price}</Text>
             </View>
-            <TouchableOpacity style={styles.buyBtn}>
+            <TouchableOpacity style={styles.buyBtn} onPress={handleWhatsAppChat}>
                <Text style={styles.buyBtnText}>Message on WhatsApp</Text>
             </TouchableOpacity>
          </View>

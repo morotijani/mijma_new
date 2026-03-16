@@ -32,6 +32,14 @@ const Post = sequelize.define('Post', {
     type: DataTypes.STRING,
     allowNull: true,
   },
+  privacy: {
+    type: DataTypes.ENUM('village', 'heritage', 'inner'),
+    defaultValue: 'village',
+  },
+  isSacred: {
+    type: DataTypes.BOOLEAN,
+    defaultValue: false,
+  }
 }, {
   timestamps: true,
 });

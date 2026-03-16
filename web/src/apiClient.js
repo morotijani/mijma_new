@@ -50,5 +50,12 @@ export const api = {
       body: JSON.stringify(postData),
     }),
     getFeed: () => apiClient('/posts/village-feed'),
+    getHustleFeed: () => apiClient('/posts/hustle'),
+  },
+  payments: {
+    tribute: (amount, receiverId, postId) => apiClient('/payments/tribute', {
+      method: 'POST',
+      body: JSON.stringify({ amount, receiverId, postId }),
+    }),
   }
 };

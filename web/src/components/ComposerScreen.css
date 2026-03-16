@@ -19,6 +19,30 @@
   }
 }
 
+.privacy-selector-group {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.privacy-select {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  border: 1px solid rgba(0,0,0,0.1);
+  padding: 6px 12px;
+  border-radius: var(--border-radius-full);
+  font-size: 0.9rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  text-align: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  .privacy-select { border-color: rgba(255,255,255,0.1); }
+}
+
 .btn-publish {
   background-color: var(--color-accent);
   color: white;
@@ -103,12 +127,109 @@
   align-items: center;
   justify-content: center;
   color: rgba(255,255,255,0.7);
+  position: relative;
+  overflow: hidden;
 }
 
 .camera-icon {
   font-size: 4rem;
   margin-bottom: 16px;
   color: var(--color-accent);
+  z-index: 5;
+}
+
+.camera-viewfinder p {
+  z-index: 5;
+}
+
+/* Heritage Tech MVP: Melanin Glow Base filter */
+.melanin-glow {
+  /* Warmth, protected highlights, rich shadows using CSS matrices */
+  filter: contrast(1.05) brightness(1.05) saturate(1.15) sepia(0.1) hue-rotate(-2deg);
+}
+
+/* 
+  Heritage Tech MVP: AR Graphical Overlays via Pseudo Elements 
+  These represent the patterns wrapping the viewfinder real-time 
+*/
+.camera-viewfinder::before,
+.camera-viewfinder::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+/* Kente - Royalty Frame (Akan) */
+.filter-kente::before {
+  top: 0; left: 0; right: 0; bottom: 0;
+  border: 15px solid;
+  border-image: linear-gradient(45deg, #FFD700, #FF0000, #008000, #000000) 1;
+}
+
+/* Isi Agu - Lion's Pride (Igbo) */
+.filter-isi-agu::before {
+  top: 20px; right: 20px;
+  width: 60px; height: 60px;
+  background-image: radial-gradient(circle, #8B4513 20%, transparent 20%), radial-gradient(circle, transparent 20%, #8B4513 20%, transparent 30%);
+  background-size: 20px 20px;
+  opacity: 0.8;
+  border-radius: 50%;
+}
+
+/* Ndebele - Beadwork Glow (Zulu) */
+.filter-ndebele::before {
+  bottom: 0; left: 0; right: 0; height: 40px;
+  background: linear-gradient(90deg, #FF1493 25%, #00BFFF 25%, #00BFFF 50%, #FFD700 50%, #FFD700 75%, #000000 75%);
+}
+
+/* Babban Riga - Desert Sun (Hausa) */
+.filter-babban-riga::before {
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 150px; height: 40px;
+  border-bottom: 4px solid #FFD700;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+}
+
+/* Habesha - Habesha White (Amhara) */
+.filter-habesha::before {
+  bottom: 0; left: 0; right: 0; height: 25px;
+  background: repeating-linear-gradient(45deg, #FFFFFF, #FFFFFF 10px, #FFD700 10px, #FFD700 20px);
+}
+
+/* Shuka - Shuka Bold (Maasai) */
+.filter-shuka::before {
+  top: 0; bottom: 0; left: 0; width: 30px;
+  background: repeating-linear-gradient(90deg, #FF0000, #FF0000 10px, #000000 10px, #000000 15px, #0000FF 15px, #0000FF 25px);
+}
+
+/* Bogolan - Mudcloth Mood (Mandinka) */
+.filter-bogolan::before {
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(0,0,0,0.1) 15px, rgba(0,0,0,0.1) 30px), linear-gradient(to right, rgba(139,69,19,0.2), rgba(205,133,63,0.2));
+  mix-blend-mode: multiply;
+}
+
+/* Economic Layer */
+.shop-the-look-btn {
+  position: absolute;
+  bottom: 30px;
+  background: white;
+  color: black;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  z-index: 10;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
 .filters-carousel {
@@ -144,7 +265,45 @@
   border-color: var(--color-accent);
 }
 
-/* Voice Format */
+/* Filter info toast */
+.filter-info-toast {
+  text-align: center;
+  padding: 10px;
+  font-weight: 600;
+  background: var(--color-earth-dark);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.1rem;
+}
+
+.recommended-badge {
+  background: var(--color-accent);
+  color: white;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.filter-thumb-name {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 90%;
+}
+
+/* Thumb accents */
+.filter-kente-thumb { color: #FFD700; }
+.filter-isi-agu-thumb { color: #8B4513; }
+.filter-ndebele-thumb { color: #FF1493; }
+.filter-babban-riga-thumb { color: #FFF8DC; }
+.filter-habesha-thumb { color: #FFFFFF; }
+.filter-shuka-thumb { color: #FF0000; }
+.filter-bogolan-thumb { color: #CD853F; }
+
+/* Voice Format / Oral Griot */
 .voice-stage {
   flex: 1;
   display: flex;
@@ -158,11 +317,40 @@
 .griot-icon {
   font-size: 4rem;
   margin-bottom: 20px;
+  z-index: 5;
 }
 
 .voice-instructions {
   color: var(--color-text-secondary);
-  margin-bottom: 40px;
+  margin-bottom: 30px;
+  z-index: 5;
+}
+
+/* Oral Griot Visualizer */
+.griot-visualizer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 80px;
+  gap: 6px;
+  margin-bottom: 30px;
+  z-index: 5;
+}
+
+.griot-bar {
+  width: 8px;
+  background-color: var(--color-accent);
+  border-radius: 4px;
+  animation: visualize 0.6s ease-in-out infinite alternate;
+}
+
+.voice-stage.filter-kente .griot-bar { background-color: #FFD700; }
+.voice-stage.filter-ndebele .griot-bar { background-color: #00BFFF; }
+.voice-stage.filter-shuka .griot-bar { background-color: #FF0000; }
+
+@keyframes visualize {
+  0% { height: 15px; }
+  100% { height: 75px; }
 }
 
 .record-btn {
@@ -215,7 +403,23 @@
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  background-color: rgba(37, 211, 102, 0.05);
+  background-color: rgba(37, 211, 102, 0.05); /* subtle green */
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.sacred-toggle-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background-color: rgba(212, 175, 55, 0.05); /* subtle gold */
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  .hustle-toggle-area, .sacred-toggle-area {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
 }
 
 .hustle-labels {
